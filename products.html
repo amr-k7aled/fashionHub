@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل المنتج</title>
+    <link rel="stylesheet" href="styles.css">
+    
+</head>
+
+<body>
+
+    <!-- شريط التنقل -->
+    <header>
+        
+        <nav>
+            <div class="logo">
+                <h1>FASHION HUB </h1>
+            </div>
+            <ul class="menu">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="productspdg.html">المنتجات</a></li>
+                <li><a href="checkout.html">عربة التسوق</a></li>
+                <li><a href="#">تواصل معنا</a></li>
+                <div class="inputBox_container">
+                    <svg class="search_icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" alt="search icon">
+                      <path d="M46.599 46.599a4.498 4.498 0 0 1-6.363 0l-7.941-7.941C29.028 40.749 25.167 42 21 42 9.402 42 0 32.598 0 21S9.402 0 21 0s21 9.402 21 21c0 4.167-1.251 8.028-3.342 11.295l7.941 7.941a4.498 4.498 0 0 1 0 6.363zM21 6C12.717 6 6 12.714 6 21s6.717 15 15 15c8.286 0 15-6.714 15-15S29.286 6 21 6z">
+                      </path>
+                    </svg>
+                    <input class="inputBox" id="inputBox" type="text" placeholder="Search For Products">
+                  </div>
+                <link rel="stylesheet" href="styles.css">
+            </ul>
+        </nav>
+    </header>
+
+    <!-- تفاصيل المنتج -->
+    <section class="product-details">
+        <div class="product-image">
+            <img id="product-image" src="" alt="صورة المنتج">
+        </div>
+        <div class="product-info">
+            <h2 id="product-name">اسم المنتج</h2>
+            <p id="product-price">السعر: </p>
+            <p id="product-description">وصف المنتج</p>
+            <br>
+
+            <!-- اختيار الحجم -->
+            <div class="sizes">
+                <label for="size">اختر الحجم:</label>
+                <select id="size">
+                    <option value="S">S</option>
+                    <option value="M">M</option>
+                    <option value="L">L</option>
+                </select>
+            </div>
+            <br>
+            <!-- أزرار إضافة إلى العربة -->
+            <button class="add-to-cart" onclick="goToCart()">أضف إلى العربة</button>
+
+            <script>
+                function goToCart() {
+                    // إعادة التوجيه إلى صفحة أخرى
+                    window.location.href = "checkout.html"; // استبدل "cart.html" برابط الصفحة المطلوبة
+                }
+            </script>
+
+            <!-- المراجعات -->
+            <div class="reviews">
+                <h3>المراجعات:</h3>
+                <div class="review">
+                    <p><strong>ROAA:</strong> فستان رائع! أحببته كثيراً.</p>
+                    <p><strong>REEM:</strong> قماش مريح والجودة ممتازة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // قراءة معرّف المنتج من الـ URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');  // الحصول على معرّف المنتج من الـ URL
+
+        // تعريف تفاصيل المنتجات (يمكنك استبدال هذه البيانات ببيانات حقيقية من قاعدة بيانات أو API)
+        const products = {
+            1: {
+                name: "فستان أنيق",
+                price: "1000LE",
+                description: "فستان أنيق مناسب للمناسبات الخاصة. مصمم من قماش عالي الجودة ويوفر راحة طوال اليوم.",
+                image: "https://via.placeholder.com/400"
+            },
+            2: {
+                name: "تيشيرت رياضي",
+                price: "700LE",
+                description: "تيشيرت رياضي مناسب لجميع الأنشطة. قماش مريح ويأتي بتصميم عصري.",
+                image: "https://via.placeholder.com/400"
+            },
+            3: {
+                name: "بنطال جينز",
+                price: "500LE",
+                description: "بنطال جينز عالي الجودة مع تصميم عصري يناسب كل الأوقات.",
+                image: "https://via.placeholder.com/400"
+            }
+        };
+
+        // استعراض تفاصيل المنتج بناءً على الـ id المرسل
+        const product = products[productId];
+
+        if (product) {
+            document.getElementById("product-name").textContent = product.name;
+            document.getElementById("product-price").textContent = `السعر: ${product.price}`;
+            document.getElementById("product-description").textContent = product.description;
+            document.getElementById("product-image").src = product.image;
+        } else {
+            // إذا لم يتم العثور على المنتج
+            document.getElementById("product-name").textContent = "منتج غير موجود";
+            document.getElementById("product-price").textContent = "";
+            document.getElementById("product-description").textContent = "عذراً، هذا المنتج غير موجود.";
+        }
+    </script>
+
+    <!-- قسم المعلومات footer -->
+    <footer>
+        <p>&copy; 2024 متجر الملابس. جميع الحقوق محفوظة.</p>
+    </footer>
+</body>
+
+</html>

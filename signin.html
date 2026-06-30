@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>signin</title>
+</head>
+
+<body>
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+        <title>Sign In</title>
+    </head>
+
+    <body>
+        <form class="form">
+            <p class="title">Welcome Back to Fashion Hub</p>
+            <p class="message">Please sign in to your account.</p>
+
+            <label>
+                <input required="" placeholder="" type="email" class="input" id="email">
+                <span>Email</span>
+            </label>
+
+            <label>
+                <input required="" placeholder="" type="password" class="input" id="password">
+                <span>Password</span>
+            </label>
+
+            <button type="submit" class="submit">Sign In</button>
+
+            <p class="signin">Don't have an account? <a href="login.html">Sign Up</a></p>
+            <!-- تم إضافة هذا السطر مرة أخرى -->
+        </form>
+
+        <script>
+            document.querySelector(".submit").addEventListener("click", function (e) {
+                e.preventDefault(); // منع التحديث التلقائي للصفحة
+
+                // بيانات تسجيل الدخول الصحيحة (مثال)
+                const correctEmail = "user@example.com";
+                const correctPassword = "password123";
+
+                // قيم البريد الإلكتروني وكلمة المرور المدخلة
+                const enteredEmail = document.getElementById("email").value;
+                const enteredPassword = document.getElementById("password").value;
+
+                // التحقق من صحة البيانات
+                if (enteredEmail === correctEmail && enteredPassword === correctPassword) {
+                    // إعادة التوجيه إلى صفحة index.html
+                    window.location.href = "index.html";
+                } else {
+                    // عرض رسالة خطأ وإعادة التوجيه إلى صفحة تسجيل الدخول
+                    alert("Invalid email or password. Please try again.");
+                    window.location.href = "login.html";
+                }
+            });
+        </script>
+    </body>
+
+    </html>
+
+</body>
+
+</html>
